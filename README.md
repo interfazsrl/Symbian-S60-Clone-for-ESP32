@@ -4,6 +4,21 @@ Three S60 phone interfaces on one ESP32-S3. Choose a firmware in Interfaz Loader
 
 **[Download the firmware and card files](https://github.com/interfazsrl/Symbian-S60-Clone-for-ESP32/releases/latest)** &middot; [Flash the boards](docs/hardware.md) &middot; [Install apps and themes](docs/packages.md) &middot; [Set up assisted browsing](docs/relay.md)
 
+<p align="center">
+  <a href="docs/images/phone-front.jpg"><img src="docs/images/phone-front.jpg" width="38%" alt="Front of the ESP32 phone showing the S60 home screen and keypad"></a>
+  <a href="docs/images/phone-back.jpg"><img src="docs/images/phone-back.jpg" width="38%" alt="Back of the ESP32 phone with the camera module"></a>
+</p>
+
+<p align="center">
+  <a href="docs/images/phone-asphalt-4.jpg"><img src="docs/images/phone-asphalt-4.jpg" width="18%" alt="Asphalt 4 racing through a tunnel"></a>
+  <a href="docs/images/phone-games.jpg"><img src="docs/images/phone-games.jpg" width="18%" alt="Games folder with Snakes and Asphalt 4"></a>
+  <a href="docs/images/phone-ultramp3.jpg"><img src="docs/images/phone-ultramp3.jpg" width="18%" alt="UltraMP3 playing a track with the spectrum display"></a>
+  <a href="docs/images/phone-x-plore.jpg"><img src="docs/images/phone-x-plore.jpg" width="18%" alt="X-plore browsing the microSD card"></a>
+  <a href="docs/images/phone-applications.jpg"><img src="docs/images/phone-applications.jpg" width="18%" alt="Applications menu with Touch calibration selected"></a>
+</p>
+
+## Emulator screenshots
+
 | N95 8GB | N95 classic | N70 |
 | :---: | :---: | :---: |
 | ![N95 8GB home screen](docs/images/n95-8gb-home.png) | ![N95 classic home screen](docs/images/n95-classic-home.png) | ![N70 home screen](docs/images/n70-home.png) |
@@ -13,7 +28,7 @@ Three S60 phone interfaces on one ESP32-S3. Choose a firmware in Interfaz Loader
 
 <img src="docs/images/loader.png" alt="Interfaz Loader with N95 8GB in slot A and N70 in slot B" width="240">
 
-These screenshots come from the ESP32 emulator. Keep all three profiles on the microSD card. Two fit in flash at once. The loader starts the last selection after five seconds. Press any key to choose another profile.
+Keep all three profiles on the microSD card. Two fit in flash at once. The loader starts the last selection after five seconds. Press any key to choose another profile.
 
 ## Pinout
 
