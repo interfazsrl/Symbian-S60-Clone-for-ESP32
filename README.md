@@ -2,7 +2,7 @@
 
 Three S60 phone interfaces on one ESP32-S3. Choose a firmware in Interfaz Loader, then use the touchscreen or the 12 physical buttons. An ESP32-WROOM handles the keys and Bluetooth.
 
-**[Download the firmware and card files](https://github.com/interfazsrl/Symbian-S60-Clone-for-ESP32/releases/latest)** &middot; [Flash the boards](docs/hardware.md) &middot; [Install apps and themes](docs/packages.md) &middot; [Set up assisted browsing](docs/relay.md)
+**[Download the firmware and card files](https://github.com/interfazsrl/Symbian-S60-Clone-for-ESP32/releases/latest)** &middot; [Wire and flash the boards](docs/hardware.md) &middot; [Install apps and themes](docs/packages.md) &middot; [Set up assisted browsing](docs/relay.md)
 
 <p align="center">
   <a href="docs/images/phone-front.jpg"><img src="docs/images/phone-front.jpg" width="38%" alt="Front of the ESP32 phone showing the S60 home screen and keypad"></a>
@@ -32,9 +32,11 @@ Keep all three profiles on the microSD card. Two fit in flash at once. The loade
 
 ## Pinout
 
-Use an ESP32-S3-CAM with 16 MiB flash and 8 MiB OPI PSRAM, a classic 4 MiB ESP32-WROOM, a 240 x 320 ILI9341 display with XPT2046 touch and a FAT32 microSD card.
+Start with an **ESP32-S3** development board (16 MiB QIO flash, 8 MiB OPI PSRAM) and a **classic ESP32-WROOM** board (4 MiB flash). Add 12 buttons, a 240 x 320 ILI9341 display with XPT2046 touch, a 3.3 V microSD socket and an optional **OV3660** camera module.
 
-Each row is one connection. Numbers are GPIOs. All buttons are normally open.
+[Check board compatibility and power](docs/hardware.md#board-selection) &middot; [All 8 microSD contacts](docs/hardware.md#microsd-socket) &middot; [Camera wiring](docs/hardware.md#camera)
+
+Each row is one connection. Numbers are GPIOs. Each normally open button connects its WROOM pin to GND when pressed.
 
 | ESP32S3 | ESP32 WROOM | Buttons | GND | LCD / Touch | microSD | Camera |
 | ---: | ---: | --- | --- | --- | --- | --- |
@@ -52,14 +54,15 @@ Each row is one connection. Numbers are GPIOs. All buttons are normally open.
 | | 13 | END | GND | | | |
 | | 14 | PENCIL | GND | | | |
 | | 23 | C / BACKSPACE | GND | | | |
-| 19 | | | | CLK | | |
-| 20 | | | | MOSI | | |
-| 3 | | | | MISO | | |
+| 19 | | | | CLK / T_CLK | | |
+| 20 | | | | MOSI / T_DIN | | |
+| 3 | | | | MISO / T_DO | | |
 | 14 | | | | DC | | |
 | 47 | | | | CS1 | | |
 | 1 | | | | RES | | |
 | 2 | | | | CS2 | | |
 | | | | GND | GND | | |
+| | | | GND | | VSS | |
 | 39 | | | | | CLK | |
 | 38 | | | | | CMD | |
 | 40 | | | | | DAT0 | |
@@ -78,8 +81,10 @@ Each row is one connection. Numbers are GPIOs. All buttons are normally open.
 | 17 | | | | | | D6 |
 | 16 | | | | | | D7 |
 
-- **Power** - Connect both boards and the display to common ground. The tested display module uses 5 V on VCC. Check your module's rating. Keep independent USB power outputs separate.
-- **Display** - Leave PEN and BLK open on the tested module. Touch is polled and the backlight is powered on board.
-- **S3-CAM** - The camera and one-bit microSD connections are on board. GPIO41 is reserved. The USB-to-UART base uses GPIO43 and 44. The RGB LED uses GPIO48.
+- **microSD** - Use FAT32 and 1-bit SDMMC. Connect VDD to 3.3 V and VSS to GND. See the [socket table](docs/hardware.md#microsd-socket) for all five pull-ups, including DAT1, DAT2 and DAT3.
+- **Power** - Use a common ground and 3.3 V logic. Check the [display and camera supply requirements](docs/hardware.md#power-and-display) before wiring.
+- **Programming** - Use USB-to-UART. The display occupies native USB pins 19 and 20.
+
+The prototype uses an ESP32-S3-CAM with the socket and OV3660 already wired. The external wiring above follows the same firmware pin assignments.
 
 [Build from source](docs/build.md) &middot; [Third-party notices](NOTICE.md)

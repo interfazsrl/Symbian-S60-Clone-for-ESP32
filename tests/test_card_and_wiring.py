@@ -39,6 +39,27 @@ class Hardware(unittest.TestCase):
         camera = dict(re.findall(r'c.pin_(\w+)=(\d+);', (SKETCH/'camera_session.h').read_text()))
         self.assertEqual({r[6].lower().replace(' ', '_'): r[0] for r in rows if r[6]}, camera)
 
+    def test_external_microsd_socket(self):
+        guide = (ROOT / 'docs/hardware.md').read_text(encoding='utf-8')
+        table = guide.split('| Card contact |', 1)[1].split('\n\n', 1)[0]
+        rows = [[cell.strip() for cell in line.split('|')[1:-1]]
+                for line in table.splitlines()[2:]]
+        for sketch in (SKETCH, ROOT / 'simulator/loader/InterfazLoader'):
+            board = (sketch / 'hardware/board_pins.h').read_text()
+            pins = dict(re.findall(r'constexpr int kSd(\w+) = (\d+);', board))
+            self.assertEqual(rows, [
+                ['1', 'DAT2', '', '10 kOhm'],
+                ['2', 'DAT3 / CS', '', '10 kOhm'],
+                ['3', 'CMD', pins['Command'], '10 kOhm'],
+                ['4', 'VDD', '3V3', ''],
+                ['5', 'CLK', pins['Clock'], ''],
+                ['6', 'VSS', 'GND', ''],
+                ['7', 'DAT0', pins['Data0'], '10 kOhm'],
+                ['8', 'DAT1', '', '10 kOhm'],
+            ])
+            code = (sketch / (sketch.name + '.ino')).read_text(encoding='utf-8')
+            self.assertRegex(code, r'SD_MMC\.begin\("/sdcard",\s*true,')
+
     def test_card(self):
         card = ROOT / 'card/Interfaz'
         self.assertEqual({p.name for p in card.iterdir()}, {'themes','themes-n95-1','themes-n70'})
