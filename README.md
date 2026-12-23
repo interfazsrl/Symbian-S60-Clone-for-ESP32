@@ -1,0 +1,70 @@
+# Symbian S60 Clone for ESP32
+
+Three S60 phone interfaces on one ESP32-S3. Choose a firmware in Interfaz Loader, then use the touchscreen or the 12 physical buttons. An ESP32-WROOM handles the keys and Bluetooth.
+
+**[Download the firmware and card files](https://github.com/interfazsrl/Symbian-S60-Clone-for-ESP32/releases/latest)** &middot; [Flash the boards](docs/hardware.md) &middot; [Install apps and themes](docs/packages.md) &middot; [Set up assisted browsing](docs/relay.md)
+
+| N95 8GB | N95 classic | N70 |
+| :---: | :---: | :---: |
+| ![N95 8GB home screen](docs/images/n95-8gb-home.png) | ![N95 classic home screen](docs/images/n95-classic-home.png) | ![N70 home screen](docs/images/n70-home.png) |
+| ![N95 8GB menu](docs/images/n95-8gb-menu.png) | ![N95 classic menu](docs/images/n95-classic-menu.png) | ![N70 menu](docs/images/n70-menu.png) |
+
+## Interfaz Loader
+
+<img src="docs/images/loader.png" alt="Interfaz Loader with N95 8GB in slot A and N70 in slot B" width="240">
+
+These screenshots come from the ESP32 emulator. Keep all three profiles on the microSD card. Two fit in flash at once. The loader starts the last selection after five seconds. Press any key to choose another profile.
+
+## Pinout
+
+Use an ESP32-S3-CAM with 16 MiB flash and 8 MiB OPI PSRAM, a classic 4 MiB ESP32-WROOM, a 240 x 320 ILI9341 display with XPT2046 touch and a FAT32 microSD card.
+
+Each row is one connection. Numbers are GPIOs. All buttons are normally open.
+
+| ESP32S3 | ESP32 WROOM | Buttons | GND | LCD / Touch | microSD | Camera |
+| ---: | ---: | --- | --- | --- | --- | --- |
+| 21 | 17 | | | | | |
+| 42 | 16 | | | | | |
+| | 25 | LEFT SOFTKEY | GND | | | |
+| | 26 | RIGHT SOFTKEY | GND | | | |
+| | 18 | UP | GND | | | |
+| | 19 | DOWN | GND | | | |
+| | 21 | LEFT | GND | | | |
+| | 22 | RIGHT | GND | | | |
+| | 32 | CENTER | GND | | | |
+| | 27 | MENU | GND | | | |
+| | 33 | CALL | GND | | | |
+| | 13 | END | GND | | | |
+| | 14 | PENCIL | GND | | | |
+| | 23 | C / BACKSPACE | GND | | | |
+| 19 | | | | CLK | | |
+| 20 | | | | MOSI | | |
+| 3 | | | | MISO | | |
+| 14 | | | | DC | | |
+| 47 | | | | CS1 | | |
+| 1 | | | | RES | | |
+| 2 | | | | CS2 | | |
+| | | | GND | GND | | |
+| 39 | | | | | CLK | |
+| 38 | | | | | CMD | |
+| 40 | | | | | DAT0 | |
+| 15 | | | | | | XCLK |
+| 13 | | | | | | PCLK |
+| 6 | | | | | | VSYNC |
+| 7 | | | | | | HREF |
+| 4 | | | | | | SCCB SDA |
+| 5 | | | | | | SCCB SCL |
+| 11 | | | | | | D0 |
+| 9 | | | | | | D1 |
+| 8 | | | | | | D2 |
+| 10 | | | | | | D3 |
+| 12 | | | | | | D4 |
+| 18 | | | | | | D5 |
+| 17 | | | | | | D6 |
+| 16 | | | | | | D7 |
+
+- **Power** - Connect both boards and the display to common ground. The tested display module uses 5 V on VCC. Check your module's rating. Keep independent USB power outputs separate.
+- **Display** - Leave PEN and BLK open on the tested module. Touch is polled and the backlight is powered on board.
+- **S3-CAM** - The camera and one-bit microSD connections are on board. GPIO41 is reserved. The USB-to-UART base uses GPIO43 and 44. The RGB LED uses GPIO48.
+
+[Build from source](docs/build.md) &middot; [Third-party notices](NOTICE.md)

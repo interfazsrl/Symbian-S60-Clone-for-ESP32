@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "id": "nokia-nseries-2",
+  "name": "Nokia Nseries 2",
+  "viewport": {
+    "width": 240,
+    "height": 320
+  },
+  "pixel_format": "RGB565_LE",
+  "native_skin": {
+    "uid": "2000a62b",
+    "source": "assets\\reference\\phone-skin\\default-themes\\NSeries07_02"
+  },
+  "assets": {
+    "menu-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/menu-background.rgb565",
+      "sha256": "64517b19574b755f455bf154c909b486e048e3491d4f4297ae6b3336bac738e2"
+    },
+    "home-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/home-background.rgb565",
+      "sha256": "64517b19574b755f455bf154c909b486e048e3491d4f4297ae6b3336bac738e2"
+    },
+    "surface-list": {
+      "width": 232,
+      "height": 38,
+      "file": "assets/surface-list.rgb565",
+      "sha256": "9caa5776896460b91f9b09796b7d68990c3641a7b898e963cf285ea8f5969860",
+      "alpha": "assets/surface-list.a8"
+    },
+    "surface-grid": {
+      "width": 79,
+      "height": 59,
+      "file": "assets/surface-grid.rgb565",
+      "sha256": "6febfbdf5718b9e452710791acb550bf763e7e82039b88011affc0e87e8ff289",
+      "alpha": "assets/surface-grid.a8"
+    },
+    "surface-popup": {
+      "width": 240,
+      "height": 166,
+      "file": "assets/surface-popup.rgb565",
+      "sha256": "04743a3259ac913ef5fb2ba949bf21f4503b936b5e43bf816bf1379ad0c23dd1",
+      "alpha": "assets/surface-popup.a8"
+    },
+    "surface-note": {
+      "width": 240,
+      "height": 96,
+      "file": "assets/surface-note.rgb565",
+      "sha256": "079ccb52f2c95a060277b452ac1c0e9795cd9d255a57eae28a9d1c86b0b9bf59",
+      "alpha": "assets/surface-note.a8"
+    },
+    "surface-field": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field.rgb565",
+      "sha256": "4004c65966c7805e28d41b325adf9b4467c0e8d0f0fd28dcc981da8cec29ab79"
+    },
+    "surface-field-focus": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field-focus.rgb565",
+      "sha256": "c807cd027208f01f2a77acefb2ae938a0bfab8c9b854c6585db96b4c9f8d7768",
+      "alpha": "assets/surface-field-focus.a8"
+    },
+    "tab-active": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-active.rgb565",
+      "sha256": "3f8c344637dbb2d38fbb4aa06713aad823e536b0bc8377d6328c13379bdb0203",
+      "alpha": "assets/tab-active.a8"
+    },
+    "tab-passive": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-passive.rgb565",
+      "sha256": "f1da493bc6c428a87add77fe3fc6bed56727c782acbb51370e2d9e07191af9dd",
+      "alpha": "assets/tab-passive.a8"
+    },
+    "clock-digits": {
+      "width": 132,
+      "height": 24,
+      "file": "assets/clock-digits.rgb565",
+      "sha256": "86dd244ed87c12516c3661769411d5fd209bc8f91219575b6a51f6b5a2bcaa28",
+      "alpha": "assets/clock-digits.a8"
+    },
+    "clock-analogue-face": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-face.rgb565",
+      "sha256": "f284d9e5329c1986cd9ce4ea6d3964d0034546af8022eaa5272eae15ce00748d",
+      "alpha": "assets/clock-analogue-face.a8"
+    },
+    "clock-analogue-border": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-border.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-border.a8"
+    },
+    "clock-analogue-glass": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-glass.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-glass.a8"
+    },
+    "clock-analogue-hour": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-hour.rgb565",
+      "sha256": "d6d05b9622ff51680bd727e252624915db6ab1e4ef41e874346c91a48ec842d4",
+      "alpha": "assets/clock-analogue-hour.a8"
+    },
+    "clock-analogue-minute": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-minute.rgb565",
+      "sha256": "b3ff93157b335f62429b2b2b94f127eadc9051a1ee216a58d9473db87d88822f",
+      "alpha": "assets/clock-analogue-minute.a8"
+    },
+    "note-info": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-info.rgb565",
+      "sha256": "b7fc7d2c1caec539612779954e1469c3068b8a0844a08e79d7272448007e8029",
+      "alpha": "assets/note-info.a8"
+    },
+    "note-query": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-query.rgb565",
+      "sha256": "7e8d01634f12f0d34db7e45dcbd521d91856f591d267d8ecc6d8936313aa72f2",
+      "alpha": "assets/note-query.a8"
+    },
+    "status-battery": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-battery.rgb565",
+      "sha256": "972c81351f792c51ee51918c3146d08f2bae6e7de4ee445ec4660989ad367313",
+      "alpha": "assets/status-battery.a8"
+    },
+    "status-signal": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-signal.rgb565",
+      "sha256": "932eb6f49864dbae6e5acb4af12a525936209f1f57c41932cd5aacd3ba2e76a0",
+      "alpha": "assets/status-signal.a8"
+    }
+  },
+  "styles": {
+    "menu.background": "menu-background",
+    "home.background": "home-background",
+    "surface.list": "surface-list",
+    "surface.grid": "surface-grid",
+    "surface.popup": "surface-popup",
+    "surface.note": "surface-note",
+    "surface.field": "surface-field",
+    "surface.field.focus": "surface-field-focus",
+    "tab.active": "tab-active",
+    "tab.passive": "tab-passive",
+    "clock.digits": "clock-digits",
+    "clock.analogue.face": "clock-analogue-face",
+    "clock.analogue.border": "clock-analogue-border",
+    "clock.analogue.glass": "clock-analogue-glass",
+    "clock.analogue.hour": "clock-analogue-hour",
+    "clock.analogue.minute": "clock-analogue-minute",
+    "note.info": "note-info",
+    "note.query": "note-query",
+    "status.battery": "status-battery",
+    "status.signal": "status-signal"
+  },
+  "fonts": {},
+  "palette": {
+    "title": "#ffffff",
+    "text": "#000000",
+    "selected_text": "#3f360e",
+    "grid_text": "#41340e",
+    "popup_text": "#ffffff",
+    "tab_text": "#000000",
+    "field_selected_text": "#ffffff",
+    "softkey": "#3f360e",
+    "clock": "#ffffff",
+    "accent": "#6f5b28",
+    "field": "#c1b78e",
+    "panel": "#a0975d"
+  }
+}

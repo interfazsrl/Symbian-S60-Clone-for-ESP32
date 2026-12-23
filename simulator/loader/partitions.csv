@@ -1,0 +1,11 @@
+# Interfaz Loader v1. NVS and OTA data offsets retained from S60 0.5.4.
+# Name,Type,SubType,Offset,Size,Flags
+nvs,data,nvs,0x9000,0x5000,
+otadata,data,ota,0xe000,0x2000,
+factory,app,factory,0x10000,0x100000,
+app0,app,ota_0,0x110000,0x700000,
+app1,app,ota_1,0x810000,0x700000,
+ifzboot,data,0x40,0xf10000,0x1000,
+ifzmeta,data,nvs,0xf11000,0x6000,
+spiffs,data,spiffs,0xf17000,0xd9000,
+coredump,data,coredump,0xff0000,0x10000,

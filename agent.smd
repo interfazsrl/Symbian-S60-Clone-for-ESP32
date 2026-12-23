@@ -1,0 +1,35 @@
+# Developer context for automated agents
+
+## Project boundaries
+
+This repository targets one ESP32-S3-CAM board and one classic ESP32-WROOM. The three phone profiles are separate ESP32 applications. They share a card layout, a native module API and a loader. Symbian SIS files and phone ROMs cannot be loaded by this firmware.
+
+Use only the files in this repository and local toolchains. Keep instructions short in README. Place developer context here. Use English for public text. Do not copy personal device backups, phone exports, full flash dumps, network settings or installation logs into the repository.
+
+## Code map
+
+- `simulator/firmware/S60Simulator/S60Simulator.ino` owns the event loop, physical keys, rendering and app dispatch. Look at `ui_interaction.h` for touch routing.
+- `device_profile.h` selects layout and preferences. N95 8GB uses both flags off. N95 classic uses `INTERFAZ_S60_N95_1`. N70 uses `INTERFAZ_PROFILE_N70`. Never enable both. Set the same profile on C and C++ sources so `app_identity.c` matches the UI.
+- `renderer.h` and generated headers contain shared and handset-specific graphics. Keep the N70 and N95 resources separate. Preserve selection, scrolling, softkey behavior, keyboard focus and the app return path when changing a screen.
+- `simulator/keyboard/KeyboardTest` is the production WROOM sketch despite its directory name. Its UART implements keys and Bluetooth transfers. The S3 owns the card. Do not change one side of the protocol in isolation.
+- `simulator/loader` contains the first-stage customization, loader application, partition CSV and shared slot contract. The S3 boot stage, loader and phone apps are different images.
+- `simulator/sdk/include/faz_api.h` defines the ABI. Use the Paint example for the minimum entry point and callbacks. An installed module runs with the host's privileges.
+- `card/Interfaz` contains only redistributable build inputs for themes. Preserve case, directory names, pixel formats and dimensions. Never populate it by copying a live card.
+
+## Hardware and boot invariants
+
+Follow the README pin table. Preserve UART0 for the USB base, GPIO19 and 20 for display SPI and the existing one-bit SD_MMC bus. The two boards exchange serial data at 115200 baud. Keep the hardware key path usable when touch calibration is missing.
+
+The custom S3 boot stage goes at 0x0 and the partition table at 0x8000. Factory loader starts at 0x10000 and must fit 1 MiB. The two app slots start at 0x110000 and 0x810000 with 7 MiB each. Preserve loader metadata and the card. Never use an Arduino merged S3 image for a profile update. The WROOM merged image is for a fresh 4 MiB board.
+
+## Build and verification
+
+1. Read `docs/build.md`. Build the affected components with `tools/build.py`. Rebuild all three whenever a shared header or theme rule changes. Make a clean build after toolchain changes.
+2. Run `python -m unittest discover -s tests`. Run the Native Paint example if the module API or packaging changes.
+3. Run `tools/package_phone.py` for each built profile. Check chip, version, application ID, image length and SHA-256 against its manifest. Never rename one build to simulate another handset.
+4. Inspect the boot menu, Home, grid and list views, theme changes and app navigation on a dedicated test card or an isolated emulator. Test radio, camera, touch calibration and power cycles on hardware before describing them as verified.
+5. Keep firmware bundles out of source history. Check archive paths, checksums, and extracted files. Look for secrets in binaries, embedded images and screenshots as well as text. Publish only tested artifacts from the intended tag.
+
+## Browser privacy
+
+Direct mode is available at startup. The optional service is configured independently by each person following `docs/relay.md`. Generate keys on that computer. Never supply a shared origin, fallback hostname, sample access key or deployment configuration. Exclude all runtime card data, private key material, authenticated browser profiles and connection history.

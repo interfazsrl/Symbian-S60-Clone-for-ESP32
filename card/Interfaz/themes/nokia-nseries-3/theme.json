@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "id": "nokia-nseries-3",
+  "name": "Nokia Nseries 3",
+  "viewport": {
+    "width": 240,
+    "height": 320
+  },
+  "pixel_format": "RGB565_LE",
+  "native_skin": {
+    "uid": "2000a62d",
+    "source": "assets\\reference\\phone-skin\\default-themes\\NSeries07_04"
+  },
+  "assets": {
+    "menu-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/menu-background.rgb565",
+      "sha256": "c0b2b17d9b6e0cc2ca5d14ed0e403a3d0425b173b709f5d0133a04f87fd660e2"
+    },
+    "home-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/home-background.rgb565",
+      "sha256": "c0b2b17d9b6e0cc2ca5d14ed0e403a3d0425b173b709f5d0133a04f87fd660e2"
+    },
+    "surface-list": {
+      "width": 232,
+      "height": 38,
+      "file": "assets/surface-list.rgb565",
+      "sha256": "ec410b168c69f434c965800a446ac4abf290996f465a669d4238a75da3aea235"
+    },
+    "surface-grid": {
+      "width": 79,
+      "height": 59,
+      "file": "assets/surface-grid.rgb565",
+      "sha256": "02492c9f9eb8607226ef93309c563f79ab9096453cd1f19105d9d8f10a3818bd"
+    },
+    "surface-popup": {
+      "width": 240,
+      "height": 166,
+      "file": "assets/surface-popup.rgb565",
+      "sha256": "7b0ab6f248181ee4c9ac4b8d4c08b57ca3eb6d8c16159052eef592edfd50737e"
+    },
+    "surface-note": {
+      "width": 240,
+      "height": 96,
+      "file": "assets/surface-note.rgb565",
+      "sha256": "bbbdd90d5715ba22d0a4368a47e5b9f0f8f0667fc6755acf87e48dbc9c8b0841"
+    },
+    "surface-field": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field.rgb565",
+      "sha256": "5bb864fc73fe94868a3a95feb1cad77ce213900e0a3efc576a759b83d2ff6c68"
+    },
+    "surface-field-focus": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field-focus.rgb565",
+      "sha256": "edb23fc32793d865bb7746343b2d71a02b8e4971e5511bbceebd0411a7dfca24",
+      "alpha": "assets/surface-field-focus.a8"
+    },
+    "tab-active": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-active.rgb565",
+      "sha256": "15b9877a476dabf0316aae4412204aace2f9a96a5221e5b9c82a4471e73bbda2",
+      "alpha": "assets/tab-active.a8"
+    },
+    "tab-passive": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-passive.rgb565",
+      "sha256": "7e7c2768abc0f24b9b0d5d0c653ca0f7dc5ed875f1d48b0b0be7f5aacefe23da",
+      "alpha": "assets/tab-passive.a8"
+    },
+    "clock-digits": {
+      "width": 132,
+      "height": 24,
+      "file": "assets/clock-digits.rgb565",
+      "sha256": "f45d7cb3862c7b34739044acc688e395bd6924406b821c5e34a4f3ac5af7556e",
+      "alpha": "assets/clock-digits.a8"
+    },
+    "clock-analogue-face": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-face.rgb565",
+      "sha256": "ca968999aae9010dcccceee96f1ded8637dc18e04e1d926cb3d4c0c96ac641f4",
+      "alpha": "assets/clock-analogue-face.a8"
+    },
+    "clock-analogue-border": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-border.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-border.a8"
+    },
+    "clock-analogue-glass": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-glass.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-glass.a8"
+    },
+    "clock-analogue-hour": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-hour.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-hour.a8"
+    },
+    "clock-analogue-minute": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-minute.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-minute.a8"
+    },
+    "note-info": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-info.rgb565",
+      "sha256": "b7fc7d2c1caec539612779954e1469c3068b8a0844a08e79d7272448007e8029",
+      "alpha": "assets/note-info.a8"
+    },
+    "note-query": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-query.rgb565",
+      "sha256": "7e8d01634f12f0d34db7e45dcbd521d91856f591d267d8ecc6d8936313aa72f2",
+      "alpha": "assets/note-query.a8"
+    },
+    "status-battery": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-battery.rgb565",
+      "sha256": "9f0c33904c4db52d14c2fa154938598447b07ffa5c8b8ff9fb3a69289b858295",
+      "alpha": "assets/status-battery.a8"
+    },
+    "status-signal": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-signal.rgb565",
+      "sha256": "b523536040893e0bd2508e9424b011107734a546304cd45891ab3e645bbf6a2f",
+      "alpha": "assets/status-signal.a8"
+    }
+  },
+  "styles": {
+    "menu.background": "menu-background",
+    "home.background": "home-background",
+    "surface.list": "surface-list",
+    "surface.grid": "surface-grid",
+    "surface.popup": "surface-popup",
+    "surface.note": "surface-note",
+    "surface.field": "surface-field",
+    "surface.field.focus": "surface-field-focus",
+    "tab.active": "tab-active",
+    "tab.passive": "tab-passive",
+    "clock.digits": "clock-digits",
+    "clock.analogue.face": "clock-analogue-face",
+    "clock.analogue.border": "clock-analogue-border",
+    "clock.analogue.glass": "clock-analogue-glass",
+    "clock.analogue.hour": "clock-analogue-hour",
+    "clock.analogue.minute": "clock-analogue-minute",
+    "note.info": "note-info",
+    "note.query": "note-query",
+    "status.battery": "status-battery",
+    "status.signal": "status-signal"
+  },
+  "fonts": {},
+  "palette": {
+    "title": "#45433d",
+    "text": "#45433d",
+    "selected_text": "#000000",
+    "grid_text": "#000000",
+    "popup_text": "#45433d",
+    "tab_text": "#45403d",
+    "field_selected_text": "#ffffff",
+    "softkey": "#45433d",
+    "clock": "#ffffff",
+    "accent": "#00abea",
+    "field": "#b9b6b6",
+    "panel": "#d6d4d3"
+  }
+}

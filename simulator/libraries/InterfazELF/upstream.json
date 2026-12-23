@@ -1,0 +1,8 @@
+{
+  "url": "https://components-file.espressif.com/components/espressif/elf_loader/2.1.0/download/99d041a4-1cfd-48c3-b99d-3e412b3e2ff2.zip",
+  "sha256": "31a00c76ae203d2f29d257bde2c26fb0d79cb0ee46e3b67e61baa361f01a8e4c",
+  "local_patches": [
+    "Prepend faz_elf_config.h for Arduino builds.",
+    "Map the exact .text byte range, without rounding into adjacent .rodata; allocation remains word aligned."
+  ]
+}

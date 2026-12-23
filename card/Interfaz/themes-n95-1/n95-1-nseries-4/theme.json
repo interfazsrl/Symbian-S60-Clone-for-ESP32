@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "id": "n95-1-nseries-4",
+  "name": "Nokia Nseries 4",
+  "viewport": {
+    "width": 240,
+    "height": 320
+  },
+  "pixel_format": "RGB565_LE",
+  "native_skin": {
+    "uid": "2000a62a",
+    "profile": "N95-1"
+  },
+  "assets": {
+    "menu-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/menu-background.rgb565",
+      "sha256": "65da383f928e62d98052c75d2b80f99cfa4be5525a6d688941467ae3b317740b"
+    },
+    "home-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/home-background.rgb565",
+      "sha256": "65da383f928e62d98052c75d2b80f99cfa4be5525a6d688941467ae3b317740b"
+    },
+    "surface-list": {
+      "width": 232,
+      "height": 38,
+      "file": "assets/surface-list.rgb565",
+      "sha256": "294922b9b055c36d5fc4291652f62633a117401a61f8abae8e883b087f5c4ebe"
+    },
+    "surface-grid": {
+      "width": 79,
+      "height": 59,
+      "file": "assets/surface-grid.rgb565",
+      "sha256": "38e00adc704808cea8fb294f378208307f65a3155456f7abf2c2327875d014ad"
+    },
+    "surface-popup": {
+      "width": 240,
+      "height": 166,
+      "file": "assets/surface-popup.rgb565",
+      "sha256": "6db362b4e6095dee6d0d53774d3ebc8b50330e155485dc3a5aa2997216da6145"
+    },
+    "surface-note": {
+      "width": 240,
+      "height": 96,
+      "file": "assets/surface-note.rgb565",
+      "sha256": "63ff43319971de5b82f72176561eb0da726f543cca13b61dd80524f20af94300"
+    },
+    "surface-field": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field.rgb565",
+      "sha256": "b4cc6eb5725120ff763090a0d86504d2663605bfb0545028194f65cc0921026a"
+    },
+    "surface-field-focus": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field-focus.rgb565",
+      "sha256": "3f26505ad976d5d4e3ce6dfecfe2330a9cada8a01827ec4640a21abb83163262",
+      "alpha": "assets/surface-field-focus.a8",
+      "alpha_sha256": "bbca6230057ae3b682eace3b6c8bc6f879466016dbe2a6f66698f55f73edbc32"
+    },
+    "tab-active": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-active.rgb565",
+      "sha256": "3a0078925e630916e35a5f9c26fc940d5d07b01c74d2099fe1d555406e56e642",
+      "alpha": "assets/tab-active.a8",
+      "alpha_sha256": "cf5654368247e23544f89cd9ce4d7a71db56306d398ef4524eb2c3f657788f08"
+    },
+    "tab-passive": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-passive.rgb565",
+      "sha256": "5be84b9359696800f52802dce4fc3279cd604572e12847582a759f8b98d0d9e9",
+      "alpha": "assets/tab-passive.a8",
+      "alpha_sha256": "0bf9caad55a57ce2b16dc0e5dd9017ad61ad2deeaf2a2b9046720438b82b484a"
+    },
+    "scroll-track": {
+      "width": 4,
+      "height": 12,
+      "file": "assets/scroll-track.rgb565",
+      "sha256": "e900046f60a256154dde082f04deb6c3aaf8d76a6823b42a3ea3604b8f790dad",
+      "alpha": "assets/scroll-track.a8",
+      "alpha_sha256": "31b60f62633c1c65d552541e2c98095f864f7296e728582950b78be8f41b06ae"
+    },
+    "scroll-thumb": {
+      "width": 4,
+      "height": 12,
+      "file": "assets/scroll-thumb.rgb565",
+      "sha256": "17622663e8957a8132891f138832951d64c337081843488e752abd6f44421a4a",
+      "alpha": "assets/scroll-thumb.a8",
+      "alpha_sha256": "d74ba67609efe699b806c07ef51957eae42a8bcb22d433d7001a5d7058340687"
+    },
+    "progress-track": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/progress-track.rgb565",
+      "sha256": "325926db4b79091fb1d53ffd63798c97dbe1b8f9ada8f12f843ad0a92e019d86",
+      "alpha": "assets/progress-track.a8",
+      "alpha_sha256": "26c0ca42f6c2d3869d045dd86ee885e97d7238441ec1bb65011f43eb652ecfcd"
+    },
+    "progress-fill": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/progress-fill.rgb565",
+      "sha256": "60e9c95e582c2131d6650038b8890556bf3201bf6b771fa64c9446c497a3cef2",
+      "alpha": "assets/progress-fill.a8",
+      "alpha_sha256": "4135129d1b7d52d831003bb7503febb3ae768c6de412551be7ec500a90dd7d01"
+    },
+    "music-progress-track": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/music-progress-track.rgb565",
+      "sha256": "c081a8bbbc2ce3ec6ebf0e27df80230e405ac47dd40a7defbabb42a0b27b1914",
+      "alpha": "assets/music-progress-track.a8",
+      "alpha_sha256": "734264205c25c72d7104bd52b9081c326b1aff57d2fb34d327a0647bf5029769"
+    },
+    "music-progress-fill": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/music-progress-fill.rgb565",
+      "sha256": "7f637c8095cc42b4659365143c9905b3c22e1ce2a22aa50c01b78cd97e9b36e3",
+      "alpha": "assets/music-progress-fill.a8",
+      "alpha_sha256": "6089ca43edd3926338333fd385609c8842bd6449141edb36568573a27c1d137b"
+    },
+    "status-battery": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-battery.rgb565",
+      "sha256": "a79e225aec574adcda5351b548c675df750b3173a383f020936a06d5703b335e",
+      "alpha": "assets/status-battery.a8",
+      "alpha_sha256": "3afec564552faca20cf9b4d2603df701f9be7ef8968983a071f68f5e733d110f"
+    },
+    "status-signal": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-signal.rgb565",
+      "sha256": "d1cda74160e4d29c1b84e7026f1fb8c6ae0125df3eca79ad5eb0d485d608ffa3",
+      "alpha": "assets/status-signal.a8",
+      "alpha_sha256": "afa70b127ff6821b59ee961e917114551edb788bf54873c676d973971bf515e2"
+    },
+    "note-info": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-info.rgb565",
+      "sha256": "b7fc7d2c1caec539612779954e1469c3068b8a0844a08e79d7272448007e8029",
+      "alpha": "assets/note-info.a8",
+      "alpha_sha256": "fb0687afe90ba2bbe90d74d160990a35b64bf1dfcb08106d59de64ab569a533d"
+    },
+    "note-query": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-query.rgb565",
+      "sha256": "7e8d01634f12f0d34db7e45dcbd521d91856f591d267d8ecc6d8936313aa72f2",
+      "alpha": "assets/note-query.a8",
+      "alpha_sha256": "b2a7c432966f1d6da14747912fac03ae71456987f428e8d73d1b61914816c6ae"
+    },
+    "clock-digits": {
+      "width": 132,
+      "height": 24,
+      "file": "assets/clock-digits.rgb565",
+      "sha256": "53c891b525457ef33a50c6c9a1c066b5bb335f488448206ab777e7891eb2e1d7",
+      "alpha": "assets/clock-digits.a8",
+      "alpha_sha256": "5cc7845c83585c174a7a98a701375d5c28e574822f482e13608e9ce276b8b858"
+    },
+    "clock-analogue-face": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-face.rgb565",
+      "sha256": "5918bafe35a19ead21249da16c3f4d34d118a88d8ddf5b7c4b24e96c4361934d",
+      "alpha": "assets/clock-analogue-face.a8",
+      "alpha_sha256": "59df112d9c4534e2df410eabe81f803fb706e171d9089a9c25290e644e3ce9d7"
+    },
+    "clock-analogue-border": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-border.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-border.a8",
+      "alpha_sha256": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9"
+    },
+    "clock-analogue-glass": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-glass.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-glass.a8",
+      "alpha_sha256": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9"
+    },
+    "clock-analogue-hour": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-hour.rgb565",
+      "sha256": "843a8422f82cb29a95f5d5fd51d161628be2304220d73721b671f63d113da894",
+      "alpha": "assets/clock-analogue-hour.a8",
+      "alpha_sha256": "ec3825befb6d2a971878ff218c4404042c8d7be557adc39b01b46e9a2d9bba02"
+    },
+    "clock-analogue-minute": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-minute.rgb565",
+      "sha256": "e126ed7556c2ca2c62dcaf1935e92e4e984392c6c0751ad29a0e0f9503cdaecc",
+      "alpha": "assets/clock-analogue-minute.a8",
+      "alpha_sha256": "f8d45a9b614d49ee36c32c135cd1c195ee77614f719dcadcf94acd08e373baeb"
+    }
+  },
+  "styles": {
+    "menu.background": "menu-background",
+    "home.background": "home-background",
+    "surface.list": "surface-list",
+    "surface.grid": "surface-grid",
+    "surface.popup": "surface-popup",
+    "surface.note": "surface-note",
+    "surface.field": "surface-field",
+    "surface.field.focus": "surface-field-focus",
+    "tab.active": "tab-active",
+    "tab.passive": "tab-passive",
+    "scroll.track": "scroll-track",
+    "scroll.thumb": "scroll-thumb",
+    "progress.track": "progress-track",
+    "progress.fill": "progress-fill",
+    "music.progress.track": "music-progress-track",
+    "music.progress.fill": "music-progress-fill",
+    "status.battery": "status-battery",
+    "status.signal": "status-signal",
+    "note.info": "note-info",
+    "note.query": "note-query",
+    "clock.digits": "clock-digits",
+    "clock.analogue.face": "clock-analogue-face",
+    "clock.analogue.border": "clock-analogue-border",
+    "clock.analogue.glass": "clock-analogue-glass",
+    "clock.analogue.hour": "clock-analogue-hour",
+    "clock.analogue.minute": "clock-analogue-minute"
+  },
+  "fonts": {},
+  "palette": {
+    "title": "#ffffff",
+    "text": "#ffffff",
+    "selected_text": "#ffffff",
+    "grid_text": "#ffffff",
+    "popup_text": "#ffffff",
+    "tab_text": "#ffffff",
+    "tab_icon": "#ffffff",
+    "tab_icon_passive": "#282828",
+    "status_icon": "#ffffff",
+    "field_selected_text": "#000000",
+    "field_text": "#ffffff",
+    "softkey": "#ffffff",
+    "clock": "#00abdf",
+    "accent": "#00abea",
+    "field": "#282828",
+    "edge": "#292929",
+    "scroll_arrow": "#00abea",
+    "home_separator": "#808080",
+    "heading_separator": "#292929",
+    "editor_rule": "#292929",
+    "panel": "#414042",
+    "clock_day": "#ffffff"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "n95-1-nseries-2",
+  "name": "Nokia Nseries 2",
+  "viewport": {
+    "width": 240,
+    "height": 320
+  },
+  "pixel_format": "RGB565_LE",
+  "native_skin": {
+    "uid": "20006f20",
+    "profile": "N95-1"
+  },
+  "assets": {
+    "menu-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/menu-background.rgb565",
+      "sha256": "d38baa79aa9d19c9c966358669d3939ae9dfaebf08249bef83ee02a381f07fd7"
+    },
+    "home-background": {
+      "width": 240,
+      "height": 320,
+      "file": "assets/home-background.rgb565",
+      "sha256": "d38baa79aa9d19c9c966358669d3939ae9dfaebf08249bef83ee02a381f07fd7"
+    },
+    "surface-list": {
+      "width": 232,
+      "height": 38,
+      "file": "assets/surface-list.rgb565",
+      "sha256": "cf84b03582f52c2be2e2ba66be8bf01512e284fd5b534743205798c8d3925b65",
+      "alpha": "assets/surface-list.a8",
+      "alpha_sha256": "a1dcce42ca6908fff763f8e03638ba0fa61f717411c2691abd7aeffba3b086f6"
+    },
+    "surface-grid": {
+      "width": 79,
+      "height": 59,
+      "file": "assets/surface-grid.rgb565",
+      "sha256": "6febfbdf5718b9e452710791acb550bf763e7e82039b88011affc0e87e8ff289",
+      "alpha": "assets/surface-grid.a8",
+      "alpha_sha256": "4f8af5baca2d9690860091785970c2c733f899049136510d2a4dd93538be92e3"
+    },
+    "surface-popup": {
+      "width": 240,
+      "height": 166,
+      "file": "assets/surface-popup.rgb565",
+      "sha256": "590b2dbea8c4552ac242cf148cacb812ffd1ee3ddf87c2b8ce2a262faae4c2c6"
+    },
+    "surface-note": {
+      "width": 240,
+      "height": 96,
+      "file": "assets/surface-note.rgb565",
+      "sha256": "eed63cd919d937ead751a106a81cf4e6f4e67dc0e65616beb69281aefef5f942"
+    },
+    "surface-field": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field.rgb565",
+      "sha256": "730a546d3f72312a0b734c826bbb907496e48d450a706ecd9f90d0b1f1bc048f"
+    },
+    "surface-field-focus": {
+      "width": 163,
+      "height": 20,
+      "file": "assets/surface-field-focus.rgb565",
+      "sha256": "9f12dce737a3d7580299154c59429e055aa819b346087e9af1ba31713c91f6d2",
+      "alpha": "assets/surface-field-focus.a8",
+      "alpha_sha256": "24049f9dba24d76301c56af6e1f28cbc2e93c764ee667408b37b17a817a3721c"
+    },
+    "tab-active": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-active.rgb565",
+      "sha256": "042940824604dce884a540e3f517332ffb8039f267a736dd2f7e2a4968e964ca",
+      "alpha": "assets/tab-active.a8",
+      "alpha_sha256": "2a19c27c71760bb81eebce1bea0a60121d79fa9701874f9c909999c22b766f0b"
+    },
+    "tab-passive": {
+      "width": 124,
+      "height": 20,
+      "file": "assets/tab-passive.rgb565",
+      "sha256": "7625abb268f96c2aa7efdd12de4c6a2f6b55247468ff605a8df044495d740f6c",
+      "alpha": "assets/tab-passive.a8",
+      "alpha_sha256": "4d847f0b53bd0da5a58f81e4dafc2b56b1b99ab786d8bc5f8f10a3bbcb0715a7"
+    },
+    "scroll-track": {
+      "width": 4,
+      "height": 12,
+      "file": "assets/scroll-track.rgb565",
+      "sha256": "832faeb7523c7b410dbdc34a4a6c1537b7e1beb68e8e07797ddbad631938da9d",
+      "alpha": "assets/scroll-track.a8",
+      "alpha_sha256": "a8e423bb0d86121f9172d8676bab6461987fd646a6f8ee3b37a5d7a65f6b6851"
+    },
+    "scroll-thumb": {
+      "width": 4,
+      "height": 12,
+      "file": "assets/scroll-thumb.rgb565",
+      "sha256": "de914babd4d1a1d42f5dfc0a40b16c2351a0b5663c90bcf1b366ff511bb1a134",
+      "alpha": "assets/scroll-thumb.a8",
+      "alpha_sha256": "569403879ef0f51c313e18b57dc9717f74d87495607e3d6ee231812bc67360a4"
+    },
+    "progress-track": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/progress-track.rgb565",
+      "sha256": "7ed8585333decb81139a5e017a0963115d8c4ba3e8c22c04bafc5ebd361d58bb",
+      "alpha": "assets/progress-track.a8",
+      "alpha_sha256": "102f4ee4831bbce52a7b53c6056abeae8fad3d886ce3f6511934a78370a48273"
+    },
+    "progress-fill": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/progress-fill.rgb565",
+      "sha256": "8cca0b8197f64d14bce7a20ef87592e32ad5a43f07cfabaf25bd7745bd958776",
+      "alpha": "assets/progress-fill.a8",
+      "alpha_sha256": "bc77f38f9dd5e76c1cc570638f49d93b12f2d5766e7b41bd173e956225fe5c14"
+    },
+    "music-progress-track": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/music-progress-track.rgb565",
+      "sha256": "865ef1e73608657209bb60bb3eb889b00ccae5ca88fe5f42700604620d9404c9",
+      "alpha": "assets/music-progress-track.a8",
+      "alpha_sha256": "cdcaf7ac5c49062a9e83d070d5f685de4cba54a45b42869b83d81d8bc1086459"
+    },
+    "music-progress-fill": {
+      "width": 120,
+      "height": 10,
+      "file": "assets/music-progress-fill.rgb565",
+      "sha256": "4dee36ca24011f78dcc41780cc4adf151ab576404b4a4b331576086d642c84b2",
+      "alpha": "assets/music-progress-fill.a8",
+      "alpha_sha256": "913b608258019e35d264e037510f5a4b16578e769e1f6df479d9967556ab7f0c"
+    },
+    "status-battery": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-battery.rgb565",
+      "sha256": "015a41c93ab69cef8315b3f0d5993ad2067ad0e6385fdf7f50b6e4f2dae35065",
+      "alpha": "assets/status-battery.a8",
+      "alpha_sha256": "37d73e9ffc7840b0ff687984c73b0c3eb7a2f7112a20419223358dd4503d3d67"
+    },
+    "status-signal": {
+      "width": 15,
+      "height": 52,
+      "file": "assets/status-signal.rgb565",
+      "sha256": "c6c0f57233dff894366630e1054bad18243edfd659b923b9b74852d55f0f3b62",
+      "alpha": "assets/status-signal.a8",
+      "alpha_sha256": "1079394f9a2d6710b65ccb92bd9e1cc589bf061f05491d25b91eaa2af9ec9439"
+    },
+    "note-info": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-info.rgb565",
+      "sha256": "b7fc7d2c1caec539612779954e1469c3068b8a0844a08e79d7272448007e8029",
+      "alpha": "assets/note-info.a8",
+      "alpha_sha256": "fb0687afe90ba2bbe90d74d160990a35b64bf1dfcb08106d59de64ab569a533d"
+    },
+    "note-query": {
+      "width": 44,
+      "height": 44,
+      "file": "assets/note-query.rgb565",
+      "sha256": "7e8d01634f12f0d34db7e45dcbd521d91856f591d267d8ecc6d8936313aa72f2",
+      "alpha": "assets/note-query.a8",
+      "alpha_sha256": "b2a7c432966f1d6da14747912fac03ae71456987f428e8d73d1b61914816c6ae"
+    },
+    "clock-digits": {
+      "width": 132,
+      "height": 24,
+      "file": "assets/clock-digits.rgb565",
+      "sha256": "75abda2bf7f8713750e979a42e8b26a9dad06671c7277e27b49f214e9e282a5c",
+      "alpha": "assets/clock-digits.a8",
+      "alpha_sha256": "d420a97c2862cbc671ba4e758ca79bbb3e211a78f2d51c14a2a4c1be7620a5a9"
+    },
+    "clock-analogue-face": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-face.rgb565",
+      "sha256": "e7c290cf81103154b298b56dda41d6193ca784bdfe21b4eb56f3ecc829554fad",
+      "alpha": "assets/clock-analogue-face.a8",
+      "alpha_sha256": "0e4cae152406582fff22300d053ff0079dd5670ffcf73b8405c3c977dd012be9"
+    },
+    "clock-analogue-border": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-border.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-border.a8",
+      "alpha_sha256": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9"
+    },
+    "clock-analogue-glass": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-glass.rgb565",
+      "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "alpha": "assets/clock-analogue-glass.a8",
+      "alpha_sha256": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9"
+    },
+    "clock-analogue-hour": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-hour.rgb565",
+      "sha256": "f47d02fe9c8d6ae1a0d665fd9ff130622133f9a482c732b6e934a131813e3a0f",
+      "alpha": "assets/clock-analogue-hour.a8",
+      "alpha_sha256": "8b2655618c9f903a471e4fc95ae1d80bd5bce07ae4bc1f1a2dc6a81005ee8ee3"
+    },
+    "clock-analogue-minute": {
+      "width": 64,
+      "height": 72,
+      "file": "assets/clock-analogue-minute.rgb565",
+      "sha256": "148e9d527c7d21e7e8b1bbe2be94c9ccb018b28afe6a0bf2fc33ec865dc55e74",
+      "alpha": "assets/clock-analogue-minute.a8",
+      "alpha_sha256": "5376e0100369c4ef8dd036e84f6f20a0632ea231f3e167cc91bf02bf63e8356b"
+    }
+  },
+  "styles": {
+    "menu.background": "menu-background",
+    "home.background": "home-background",
+    "surface.list": "surface-list",
+    "surface.grid": "surface-grid",
+    "surface.popup": "surface-popup",
+    "surface.note": "surface-note",
+    "surface.field": "surface-field",
+    "surface.field.focus": "surface-field-focus",
+    "tab.active": "tab-active",
+    "tab.passive": "tab-passive",
+    "scroll.track": "scroll-track",
+    "scroll.thumb": "scroll-thumb",
+    "progress.track": "progress-track",
+    "progress.fill": "progress-fill",
+    "music.progress.track": "music-progress-track",
+    "music.progress.fill": "music-progress-fill",
+    "status.battery": "status-battery",
+    "status.signal": "status-signal",
+    "note.info": "note-info",
+    "note.query": "note-query",
+    "clock.digits": "clock-digits",
+    "clock.analogue.face": "clock-analogue-face",
+    "clock.analogue.border": "clock-analogue-border",
+    "clock.analogue.glass": "clock-analogue-glass",
+    "clock.analogue.hour": "clock-analogue-hour",
+    "clock.analogue.minute": "clock-analogue-minute"
+  },
+  "fonts": {},
+  "palette": {
+    "title": "#ffffff",
+    "text": "#ffffff",
+    "selected_text": "#ffffff",
+    "grid_text": "#ffffff",
+    "popup_text": "#ffffff",
+    "tab_text": "#ffffff",
+    "tab_icon": "#ffffff",
+    "tab_icon_passive": "#659cc5",
+    "status_icon": "#ffffff",
+    "field_selected_text": "#ffffff",
+    "field_text": "#ffffff",
+    "softkey": "#ffffff",
+    "clock": "#ffffff",
+    "accent": "#0f2b63",
+    "field": "#659cc5",
+    "edge": "#ffffff",
+    "scroll_arrow": "#ffffff",
+    "home_separator": "#ffffff",
+    "heading_separator": "#ffffff",
+    "editor_rule": "#5b85af",
+    "panel": "#306199",
+    "clock_day": "#ffffff"
+  }
+}
