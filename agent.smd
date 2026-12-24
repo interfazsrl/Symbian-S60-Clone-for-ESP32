@@ -6,6 +6,14 @@ This repository targets one ESP32-S3-CAM board and one classic ESP32-WROOM. The 
 
 Use only the files in this repository and local toolchains. Keep instructions short in README. Place developer context here. Use English for public text. Do not copy personal device backups, phone exports, full flash dumps, network settings or installation logs into the repository.
 
+## Firmware readability
+
+- Use descriptive camelCase names for functions, arguments, fields and local variables. Name the role and unit where useful. Avoid single-letter identifiers, including loop counters.
+- Keep one declaration or statement per line. Use braces, four spaces, and multiline function bodies. Follow the style in `simulator/.clang-format`.
+- Write explicit assignments and branches. Avoid increment and decrement operators, compound assignments, conditional expressions and chained assignments. Evaluate expressions with side effects only once.
+- Give separate tasks their own named functions. Keep the main loop, page dispatcher and transport workers short enough to follow at a glance.
+- Preserve external ABI, SDK names, protocol strings, third-party sources and generated resources. Run `python -m unittest discover -s tests -p test_firmware_readability.py` and the affected functional tests after changes.
+
 ## Code map
 
 - `simulator/firmware/S60Simulator/S60Simulator.ino` owns the event loop, physical keys, rendering and app dispatch. Look at `ui_interaction.h` for touch routing.

@@ -1,39 +1,281 @@
 #pragma once
+
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
 
 namespace obex {
-inline uint16_t be16(const uint8_t* p){return uint16_t(p[0])<<8|p[1];}
-inline uint32_t be32(const uint8_t* p){return uint32_t(p[0])<<24|uint32_t(p[1])<<16|uint32_t(p[2])<<8|p[3];}
-inline void set16(uint8_t* p,uint16_t n){p[0]=n>>8;p[1]=n;}
-inline void set32(uint8_t* p,uint32_t n){p[0]=n>>24;p[1]=n>>16;p[2]=n>>8;p[3]=n;}
-inline uint32_t crc(uint32_t previous,const uint8_t* p,size_t n){uint32_t v=~previous;while(n--){v^=*p++;for(int i=0;i<8;i++)v=(v>>1)^(0xedb88320u&uint32_t(-int(v&1)));}return ~v;}
-inline int nibble(char c){return c>='0'&&c<='9'?c-'0':c>='A'&&c<='F'?c-'A'+10:c>='a'&&c<='f'?c-'a'+10:-1;}
-inline bool unhex(const char* text,uint8_t* out,size_t cap,size_t& n){n=0;size_t size=strlen(text);if(size%2||size/2>cap)return false;for(size_t i=0;i<size;i+=2){int a=nibble(text[i]),b=nibble(text[i+1]);if(a<0||b<0)return false;out[n++]=uint8_t(a*16+b);}return true;}
-inline void hex(const uint8_t* p,size_t n,char* out){const char* h="0123456789ABCDEF";for(size_t i=0;i<n;i++){out[i*2]=h[p[i]>>4];out[i*2+1]=h[p[i]&15];}out[n*2]=0;}
-inline bool leaf(const char* p){if(!*p||!strcmp(p,".")||!strcmp(p,"..")||strlen(p)>95)return false;for(;*p;p++)if(uint8_t(*p)<32||strchr("/\\:*?\"<>|",*p))return false;return true;}
-inline bool name(const uint8_t* p,size_t n,char* out,size_t cap){
- if(n%2||n<2||be16(p+n-2)!=0)return false;size_t k=0;
- for(size_t i=0;i+2<n;i+=2){uint16_t c=be16(p+i);if(!c||(c>=0xd800&&c<=0xdfff))return false;int bytes=c<128?1:c<2048?2:3;if(k+bytes>=cap)return false;if(bytes==1)out[k++]=c;else{if(bytes==3)out[k++]=0xe0|(c>>12);out[k++]=(bytes==3?0x80:0xc0)|((c>>6)&(bytes==3?63:31));out[k++]=0x80|(c&63);}}
- out[k]=0;return leaf(out);
+
+// OBEX encodes all multibyte values in network byte order.
+inline uint16_t be16(const uint8_t* bytes) {
+    return (uint16_t(bytes[0]) << 8) | bytes[1];
 }
-struct Headers {char filename[96]{};bool hasName=false,hasLength=false,finalBody=false,hasConnection=false;uint32_t length=0,connection=0;const uint8_t* body=nullptr;uint16_t bodyLength=0;};
-inline bool headers(const uint8_t* p,size_t n,Headers& h){
- while(n){uint8_t id=*p;size_t len=0;switch(id>>6){case 0:case 1:if(n<3)return false;len=be16(p+1);if(len<3||len>n)return false;break;case 2:len=2;break;case 3:len=5;break;}if(len>n)return false;
-  if(id==1){if(h.hasName||!name(p+3,len-3,h.filename,sizeof(h.filename)))return false;h.hasName=true;}
-  else if(id==0xc3){h.length=be32(p+1);h.hasLength=true;}
-  else if(id==0xcb){h.connection=be32(p+1);h.hasConnection=true;}
-  else if(id==0x48||id==0x49){if(h.body)return false;h.body=p+3;h.bodyLength=len-3;h.finalBody=id==0x49;}
-  p+=len;n-=len;
- }return true;
+
+inline uint32_t be32(const uint8_t* bytes) {
+    return (uint32_t(bytes[0]) << 24) | (uint32_t(bytes[1]) << 16) | (uint32_t(bytes[2]) << 8) |
+           bytes[3];
 }
-struct Packet {
- uint8_t bytes[512]{};size_t used=3;
- explicit Packet(uint8_t opcode){bytes[0]=opcode;}
- bool header32(uint8_t id,uint32_t n){if(used+5>sizeof(bytes))return false;bytes[used++]=id;set32(bytes+used,n);used+=4;return true;}
- bool data(uint8_t id,const uint8_t* p,size_t n){if(used+3>sizeof(bytes)||n>sizeof(bytes)-used-3||(!p&&n))return false;bytes[used++]=id;set16(bytes+used,n+3);used+=2;if(n)memcpy(bytes+used,p,n);used+=n;return true;}
- bool filename(const char* text){uint8_t utf[194]{};size_t n=0;const uint8_t* p=(const uint8_t*)text;while(*p){uint32_t c=*p++;if(c>=128){int more=c<0xe0?1:c<0xf0?2:99;c&=more==1?31:15;if(more==99)return false;while(more--){if((*p&0xc0)!=0x80)return false;c=(c<<6)|(*p++&63);}}if(n+4>sizeof(utf)||c>65535||(c>=0xd800&&c<=0xdfff))return false;set16(utf+n,c);n+=2;}return data(1,utf,n+2);}
- size_t finish(){set16(bytes+1,used);return used;}
+
+inline void set16(uint8_t* bytes, uint16_t value) {
+    bytes[0] = uint8_t(value >> 8);
+    bytes[1] = uint8_t(value);
+}
+
+inline void set32(uint8_t* bytes, uint32_t value) {
+    bytes[0] = uint8_t(value >> 24);
+    bytes[1] = uint8_t(value >> 16);
+    bytes[2] = uint8_t(value >> 8);
+    bytes[3] = uint8_t(value);
+}
+
+// Pass zero for the first block and the previous CRC32 for each following block.
+inline uint32_t crc(uint32_t previous, const uint8_t* bytes, size_t byteCount) {
+    constexpr uint32_t reflectedPolynomial = 0xedb88320u;
+    uint32_t checksum = ~previous;
+    for (size_t byteIndex = 0; byteIndex < byteCount; byteIndex = byteIndex + 1) {
+        checksum = checksum ^ bytes[byteIndex];
+        for (int bitIndex = 0; bitIndex < 8; bitIndex = bitIndex + 1) {
+            if ((checksum & 1u) != 0) {
+                checksum = (checksum >> 1) ^ reflectedPolynomial;
+            } else {
+                checksum = checksum >> 1;
+            }
+        }
+    }
+    return ~checksum;
+}
+
+inline int nibble(char digit) {
+    if (digit >= '0' && digit <= '9') {
+        return digit - '0';
+    }
+    if (digit >= 'A' && digit <= 'F') {
+        return digit - 'A' + 10;
+    }
+    if (digit >= 'a' && digit <= 'f') {
+        return digit - 'a' + 10;
+    }
+    return -1;
+}
+
+inline bool unhex(const char* text, uint8_t* output, size_t capacity, size_t& bytesWritten) {
+    bytesWritten = 0;
+    const size_t digitCount = strlen(text);
+    if (digitCount % 2 != 0 || digitCount / 2 > capacity) {
+        return false;
+    }
+    for (size_t digitIndex = 0; digitIndex < digitCount; digitIndex = digitIndex + 2) {
+        const int highNibble = nibble(text[digitIndex]);
+        const int lowNibble = nibble(text[digitIndex + 1]);
+        if (highNibble < 0 || lowNibble < 0) {
+            return false;
+        }
+        output[bytesWritten] = uint8_t(highNibble * 16 + lowNibble);
+        bytesWritten = bytesWritten + 1;
+    }
+    return true;
+}
+
+inline void hex(const uint8_t* bytes, size_t byteCount, char* output) {
+    const char* digits = "0123456789ABCDEF";
+    for (size_t byteIndex = 0; byteIndex < byteCount; byteIndex = byteIndex + 1) {
+        output[byteIndex * 2] = digits[bytes[byteIndex] >> 4];
+        output[byteIndex * 2 + 1] = digits[bytes[byteIndex] & 15];
+    }
+    output[byteCount * 2] = '\0';
+}
+
+// Accept a single filename component suitable for the phone's storage.
+inline bool leaf(const char* filename) {
+    if (!filename[0] || strcmp(filename, ".") == 0 || strcmp(filename, "..") == 0 ||
+        strlen(filename) > 95) {
+        return false;
+    }
+    for (size_t index = 0; filename[index] != '\0'; index = index + 1) {
+        const char character = filename[index];
+        if (uint8_t(character) < 32 || strchr("/\\:*?\"<>|", character)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// The Name header contains big-endian UCS-2 including a two-byte terminator.
+// Store UTF-8 locally and reserve space for its single-byte terminator.
+inline bool name(const uint8_t* bytes, size_t byteCount, char* output, size_t capacity) {
+    if (byteCount % 2 != 0 || byteCount < 2 || be16(bytes + byteCount - 2) != 0) {
+        return false;
+    }
+    size_t bytesWritten = 0;
+    for (size_t offset = 0; offset + 2 < byteCount; offset = offset + 2) {
+        const uint16_t codePoint = be16(bytes + offset);
+        if (codePoint == 0 || (codePoint >= 0xd800 && codePoint <= 0xdfff)) {
+            return false;
+        }
+        if (codePoint < 0x80) {
+            if (bytesWritten + 1 >= capacity) {
+                return false;
+            }
+            output[bytesWritten] = char(codePoint);
+            bytesWritten = bytesWritten + 1;
+        } else if (codePoint < 0x800) {
+            if (bytesWritten + 2 >= capacity) {
+                return false;
+            }
+            output[bytesWritten] = char(0xc0 | (codePoint >> 6));
+            output[bytesWritten + 1] = char(0x80 | (codePoint & 0x3f));
+            bytesWritten = bytesWritten + 2;
+        } else {
+            if (bytesWritten + 3 >= capacity) {
+                return false;
+            }
+            output[bytesWritten] = char(0xe0 | (codePoint >> 12));
+            output[bytesWritten + 1] = char(0x80 | ((codePoint >> 6) & 0x3f));
+            output[bytesWritten + 2] = char(0x80 | (codePoint & 0x3f));
+            bytesWritten = bytesWritten + 3;
+        }
+    }
+    output[bytesWritten] = '\0';
+    return leaf(output);
+}
+
+struct Headers {
+    char filename[96]{};
+    bool hasName = false;
+    bool hasLength = false;
+    bool finalBody = false;
+    bool hasConnection = false;
+    uint32_t length = 0;
+    uint32_t connection = 0;
+    const uint8_t* body = nullptr;
+    uint16_t bodyLength = 0;
 };
+
+inline bool headers(const uint8_t* bytes, size_t remaining, Headers& parsed) {
+    while (remaining > 0) {
+        const uint8_t headerId = bytes[0];
+        size_t headerLength = 0;
+        // The top two bits distinguish strings, byte sequences and fixed-width values.
+        switch (headerId >> 6) {
+            case 0:
+            case 1:
+                if (remaining < 3) {
+                    return false;
+                }
+                headerLength = be16(bytes + 1);
+                if (headerLength < 3) {
+                    return false;
+                }
+                break;
+            case 2:
+                headerLength = 2;
+                break;
+            case 3:
+                headerLength = 5;
+                break;
+        }
+        if (headerLength > remaining) {
+            return false;
+        }
+
+        if (headerId == 0x01) {
+            if (parsed.hasName ||
+                !name(bytes + 3, headerLength - 3, parsed.filename, sizeof(parsed.filename))) {
+                return false;
+            }
+            parsed.hasName = true;
+        } else if (headerId == 0xc3) {
+            parsed.length = be32(bytes + 1);
+            parsed.hasLength = true;
+        } else if (headerId == 0xcb) {
+            parsed.connection = be32(bytes + 1);
+            parsed.hasConnection = true;
+        } else if (headerId == 0x48 || headerId == 0x49) {
+            if (parsed.body) {
+                return false;
+            }
+            parsed.body = bytes + 3;
+            parsed.bodyLength = headerLength - 3;
+            parsed.finalBody = headerId == 0x49;
+        }
+        bytes = bytes + headerLength;
+        remaining = remaining - headerLength;
+    }
+    return true;
 }
+
+struct Packet {
+    uint8_t bytes[512]{};
+    size_t used = 3;
+
+    explicit Packet(uint8_t opcode) {
+        bytes[0] = opcode;
+    }
+
+    bool header32(uint8_t headerId, uint32_t value) {
+        if (used + 5 > sizeof(bytes)) {
+            return false;
+        }
+        bytes[used] = headerId;
+        set32(bytes + used + 1, value);
+        used = used + 5;
+        return true;
+    }
+
+    bool data(uint8_t headerId, const uint8_t* payload, size_t payloadLength) {
+        if (used + 3 > sizeof(bytes) || payloadLength > sizeof(bytes) - used - 3 ||
+            (!payload && payloadLength != 0)) {
+            return false;
+        }
+        bytes[used] = headerId;
+        set16(bytes + used + 1, payloadLength + 3);
+        used = used + 3;
+        if (payloadLength > 0) {
+            memcpy(bytes + used, payload, payloadLength);
+        }
+        used = used + payloadLength;
+        return true;
+    }
+
+    bool filename(const char* text) {
+        uint8_t unicodeName[194]{};
+        size_t bytesWritten = 0;
+        const uint8_t* nextByte = reinterpret_cast<const uint8_t*>(text);
+        while (*nextByte) {
+            uint32_t codePoint = *nextByte;
+            nextByte = nextByte + 1;
+            int continuationCount = 0;
+            if (codePoint >= 0xf0) {
+                return false;
+            } else if (codePoint >= 0xe0) {
+                continuationCount = 2;
+                codePoint = codePoint & 0x0f;
+            } else if (codePoint >= 0x80) {
+                continuationCount = 1;
+                codePoint = codePoint & 0x1f;
+            }
+            while (continuationCount > 0) {
+                if ((*nextByte & 0xc0) != 0x80) {
+                    return false;
+                }
+                codePoint = (codePoint << 6) | (*nextByte & 0x3f);
+                nextByte = nextByte + 1;
+                continuationCount = continuationCount - 1;
+            }
+            if (bytesWritten + 4 > sizeof(unicodeName) || codePoint > 0xffff ||
+                (codePoint >= 0xd800 && codePoint <= 0xdfff)) {
+                return false;
+            }
+            set16(unicodeName + bytesWritten, codePoint);
+            bytesWritten = bytesWritten + 2;
+        }
+        return data(0x01, unicodeName, bytesWritten + 2);
+    }
+
+    size_t finish() {
+        set16(bytes + 1, used);
+        return used;
+    }
+};
+
+} // namespace obex

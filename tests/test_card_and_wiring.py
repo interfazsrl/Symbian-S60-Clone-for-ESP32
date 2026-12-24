@@ -36,7 +36,7 @@ class Hardware(unittest.TestCase):
         for column, signals in ((4, ['Clock','Mosi','Miso','Dc','Cs','Reset','TouchCs']),
                                 (5, ['SdClock','SdCommand','SdData0'])):
             self.assertEqual([r[0] for r in rows if r[column] and r[0]], [pins[k] for k in signals])
-        camera = dict(re.findall(r'c.pin_(\w+)=(\d+);', (SKETCH/'camera_session.h').read_text()))
+        camera = dict(re.findall(r'\bcameraConfig\.pin_(\w+)\s*=\s*(\d+);', (SKETCH/'camera_session.h').read_text()))
         self.assertEqual({r[6].lower().replace(' ', '_'): r[0] for r in rows if r[6]}, camera)
 
     def test_external_microsd_socket(self):
