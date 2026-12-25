@@ -38,6 +38,10 @@ The custom S3 boot stage goes at 0x0 and the partition table at 0x8000. Factory 
 4. Inspect the boot menu, Home, grid and list views, theme changes and app navigation on a dedicated test card or an isolated emulator. Test radio, camera, touch calibration and power cycles on hardware before describing them as verified.
 5. Keep firmware bundles out of source history. Check archive paths, checksums, and extracted files. Look for secrets in binaries, embedded images and screenshots as well as text. Publish only tested artifacts from the intended tag.
 
+## Native application releases
+
+Build `asphalt4`, `snakes`, `ultramp3` and the `paint` example using `tools/faz_build.py`. Check `imports.txt` and verify a freshly packaged Paint example. Keep the module ABI and app IDs stable. Update `docs/packages.md` and `simulator/sdk/README.md` together. Distribute application code and stripped ELF modules separately from private resources. Never bundle local libraries, recordings, songs, game data, extracted skins or saved progress. Inspect nested archives before publishing.
+
 ## Browser privacy
 
 Direct mode is available at startup. The optional service is configured independently by each person following `docs/relay.md`. Generate keys on that computer. Never supply a shared origin, fallback hostname, sample access key or deployment configuration. Exclude all runtime card data, private key material, authenticated browser profiles and connection history.

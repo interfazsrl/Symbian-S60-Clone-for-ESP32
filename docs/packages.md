@@ -11,15 +11,17 @@ Only install trusted packages. They run native ESP32-S3 code with access to firm
 
 ## Catalog
 
-The release includes Native Paint. UltraMP3, Asphalt 4 and Snakes require separate packages. X-plore is part of the firmware.
+The firmware archive includes Native Paint as an installable package. X-plore is built into the firmware. The separate `ESP32-S60-App-SDK-v0.2.2.zip` contains source code and compiled ESP32-S3 modules for the other three apps. It excludes game resources, skin packs and all audio files.
 
-| Title | Package | N95 and N95 8GB | N70 |
+| Title | Distribution | N95 and N95 8GB | N70 |
 | --- | --- | --- | --- |
 | X-plore | Built-in file manager | Applications | My own |
-| UltraMP3 | `UltraMP3-0.1.10.faz` | Applications | My own |
-| Asphalt 4 | `Asphalt4-0.6.3.faz` | Games | My own |
-| Snakes | `Snakes-0.1.2.faz` | Games | My own |
+| [UltraMP3](../simulator/sdk/apps/ultramp3/) | SDK module 0.1.10 | Applications | My own |
+| [Asphalt 4](../simulator/sdk/apps/asphalt4/) | SDK module 0.6.3 | Games | My own |
+| [Snakes](../simulator/sdk/apps/snakes/) | SDK module 0.1.2 | Games | My own |
 | Native Paint | `NativePaint-0.1.2.faz` | Applications | Tools > Manager |
+
+To install an SDK module, [package it with compatible resources](../simulator/sdk/README.md) first. X-plore installs `.faz` archives. Copying a bare `main.elf` to the card will not install it.
 
 ## Update or remove
 

@@ -2,7 +2,7 @@
 
 Three S60 phone interfaces on one ESP32-S3. Choose a firmware in Interfaz Loader, then use the touchscreen or the 12 physical buttons. An ESP32-WROOM handles the keys and Bluetooth.
 
-**[Download the firmware and card files](https://github.com/interfazsrl/Symbian-S60-Clone-for-ESP32/releases/latest)** &middot; [Wire and flash the boards](docs/hardware.md) &middot; [Install apps and themes](docs/packages.md) &middot; [Set up assisted browsing](docs/relay.md)
+**[Download the firmware and card files](https://github.com/interfazsrl/Symbian-S60-Clone-for-ESP32/releases/latest)** &middot; [Wire and flash the boards](docs/hardware.md) &middot; [Install apps and themes](docs/packages.md) &middot; [App SDK](simulator/sdk/README.md) &middot; [Set up assisted browsing](docs/relay.md)
 
 <p align="center">
   <a href="docs/images/phone-front.jpg"><img src="docs/images/phone-front.jpg" width="38%" alt="Front of the ESP32 phone showing the S60 home screen and keypad"></a>

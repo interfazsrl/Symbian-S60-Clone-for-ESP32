@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 AREAS = ("firmware/S60Simulator", "loader", "keyboard/KeyboardTest",
-         "sdk/include", "sdk/examples/paint")
+         "sdk/include", "sdk/examples/paint", "sdk/apps")
 EXTENSIONS = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".ino", ".inl", ".ipp", ".tpp"}
 EXCLUDED = {"generated", "vendor", "build"}
 
